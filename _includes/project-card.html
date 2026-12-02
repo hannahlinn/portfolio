@@ -1,0 +1,36 @@
+<a class="project-card"
+   href="{{ include.project.url | relative_url }}">
+
+    {% if include.project.thumbnail %}
+    <img class="project-thumbnail"
+         src="{{ include.project.thumbnail | relative_url }}"
+         alt="{{ include.project.title | escape }}"
+         loading="lazy">
+    {% else %}
+    <div class="project-thumbnail placeholder">
+        {{ include.project.category }}
+    </div>
+    {% endif %}
+
+    <div class="project-card-content">
+
+        <div class="project-category">
+            {{ include.project.category }}
+        </div>
+
+        <h3>{{ include.project.title }}</h3>
+
+        <p>{{ include.project.description }}</p>
+
+        <div class="tags">
+            {% for tag in include.project.tags %}
+                <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        <span class="project-link">
+            View project &rarr;
+        </span>
+
+    </div>
+</a>
