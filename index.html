@@ -1,0 +1,56 @@
+---
+layout: default
+title: Engineering Portfolio
+---
+
+<section class="hero">
+
+    <p class="eyebrow">
+        UNIVERSITY OF PENNSYLVANIA
+    </p>
+
+    <h1>Electrical Engineering & Robotics</h1>
+
+    <p class="hero-description">
+        Hello World! I'm an Electrical and Systems Engineering
+        student interested in developing systems that lie at the intersection of hardware and software automation. My work spans PCB design, avionics, embedded
+        systems, controls, and prototyping.
+    </p>
+
+    <div class="hero-buttons">
+        <a class="button primary" href="#projects">
+            Explore what I'm working on
+        </a>
+
+        <a class="button secondary"
+           href="{{ '/assets/resume.pdf' | relative_url }}">
+            View Resume
+        </a>
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <div class="section-heading">
+        <h2>Engineering Projects</h2>
+
+        <p>
+            My selected work in electrical engineering,
+            robotics, and techn.
+        </p>
+    </div>
+
+    <div class="project-grid">
+
+        {% assign projects = site.projects | sort: "order" %}
+
+        {% for project in projects %}
+
+            {% include project-card.html project=project %}
+
+        {% endfor %}
+
+    </div>
+
+</section>
