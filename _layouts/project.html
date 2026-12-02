@@ -1,0 +1,77 @@
+---
+layout: default
+---
+
+<article class="project-page">
+
+    <a class="back-link"
+       href="{{ '/' | relative_url }}#projects">
+        &larr; All Projects
+    </a>
+
+    <div class="project-category">
+        {{ page.category }}
+    </div>
+
+    <h1>{{ page.title }}</h1>
+
+    <p class="project-subtitle">
+        {{ page.description }}
+    </p>
+
+    <div class="tags">
+        {% for tag in page.tags %}
+            <span class="tag">{{ tag }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="project-metadata">
+
+        {% if page.role %}
+        <div>
+            <strong>Role</strong>
+            <span>{{ page.role }}</span>
+        </div>
+        {% endif %}
+
+        {% if page.organization %}
+        <div>
+            <strong>Organization</strong>
+            <span>{{ page.organization }}</span>
+        </div>
+        {% endif %}
+
+        {% if page.timeline %}
+        <div>
+            <strong>Timeline</strong>
+            <span>{{ page.timeline }}</span>
+        </div>
+        {% endif %}
+
+        {% if page.status %}
+        <div>
+            <strong>Status</strong>
+            <span>{{ page.status }}</span>
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% if page.thumbnail %}
+    <img class="project-cover"
+         src="{{ page.thumbnail | relative_url }}"
+         alt="{{ page.title | escape }}">
+    {% endif %}
+
+    <div class="project-body">
+        {{ content }}
+    </div>
+
+    {% if page.github %}
+    <a class="button secondary"
+       href="{{ page.github }}">
+        View Source Code
+    </a>
+    {% endif %}
+
+</article>
