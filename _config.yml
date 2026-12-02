@@ -1,0 +1,28 @@
+title: Hannah Lin
+description: Engineering Portfolio
+url: "hannahl.info"
+baseurl: ""
+
+author:
+  name: Hannah Lin
+  university: University of Pennsylvania
+  major: Electrical and Systems Engineering
+  email: "hrlin@engineering.upenn.edu"
+  linkedin: "https://linkedin.com/in/hannahrlin"
+
+markdown: kramdown
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: project
+
+exclude:
+  - README.md
